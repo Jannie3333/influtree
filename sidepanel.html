@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InfluTree</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+<div id="app">
+
+  <div class="header">
+    <div class="logo">
+      <img src="icons/icon48.png" alt="" class="logo-icon" />
+      <span class="logo-text">InfluTree<span class="logo-ai">.ai</span></span>
+    </div>
+    <button class="btn-icon" id="btn-collection" title="My saved list">
+      <span>📋</span>
+      <span class="collection-badge" id="collection-count">0</span>
+    </button>
+  </div>
+
+  <div id="state-loading" class="state-screen hidden">
+    <div class="spinner"></div>
+    <p class="state-text">Loading profile…</p>
+  </div>
+
+  <div id="state-not-profile" class="state-screen hidden">
+    <div class="state-icon">👤</div>
+    <h3>Open an Instagram Profile</h3>
+    <p>Navigate to any Instagram creator's profile page, then click the InfluTree icon.</p>
+  </div>
+
+  <div id="state-error" class="state-screen hidden">
+    <div class="state-icon">⚠️</div>
+    <h3>Something went wrong</h3>
+    <p id="error-message" class="state-text"></p>
+    <button class="btn-primary" id="btn-retry">Try Again</button>
+  </div>
+
+  <!-- ── Profile view ── -->
+  <div id="state-profile" class="hidden">
+
+    <div class="profile-card">
+      <div class="profile-top">
+        <img id="profile-pic" src="" alt="" class="avatar-lg" />
+        <div class="profile-meta">
+          <div class="profile-handle">
+            <a id="profile-link" href="#" target="_blank" class="profile-username">
+              @<span id="profile-username"></span>
+            </a>
+            <span id="profile-verified" class="verified-badge hidden">✓</span>
+          </div>
+          <div id="profile-fullname" class="profile-fullname"></div>
+          <div id="profile-category" class="profile-category"></div>
+          <div id="profile-location" class="profile-location hidden"></div>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box stat-pink">
+          <div class="stat-value" id="stat-followers">—</div>
+          <div class="stat-label">Followers</div>
+        </div>
+        <div class="stat-box stat-yellow">
+          <div class="stat-value" id="stat-engagement">—</div>
+          <div class="stat-label">Eng. Rate</div>
+        </div>
+        <div class="stat-box stat-green">
+          <div class="stat-value" id="stat-posts">—</div>
+          <div class="stat-label">Posts</div>
+        </div>
+        <div class="stat-box stat-blue">
+          <div class="stat-value" id="stat-views">—</div>
+          <div class="stat-label">Avg Views</div>
+        </div>
+      </div>
+
+      <p id="profile-bio" class="profile-bio"></p>
+
+      <!-- Email row: found -->
+      <div class="email-row" id="email-row-found">
+        <span class="email-dot green"></span>
+        <span id="email-value" class="email-value"></span>
+        <button class="btn-copy" id="btn-copy-email">Copy</button>
+      </div>
+      <!-- Email row: scanning links -->
+      <div class="email-row" id="email-row-scanning">
+        <span class="spinner-sm"></span>
+        <span class="no-email">Scanning bio links for email…</span>
+      </div>
+      <!-- Email row: not found -->
+      <div class="email-row" id="email-row-none">
+        <span class="email-dot grey"></span>
+        <span class="no-email">No email found</span>
+      </div>
+
+      <div class="profile-actions">
+        <button class="btn-primary btn-sm" id="btn-save-profile">＋ Save</button>
+        <button class="btn-ghost btn-sm" id="btn-write-email">✉️ Draft email</button>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <span class="section-title">🌳 Similar Creators</span>
+      <span class="section-sub" id="tree-count"></span>
+    </div>
+
+    <div id="following-tree" class="tree-root"></div>
+
+  </div>
+
+  <!-- ── Collection view ── -->
+  <div id="state-collection" class="hidden">
+    <div class="collection-toolbar">
+      <button class="btn-back" id="btn-back">← Back</button>
+      <span class="toolbar-title">My Collection</span>
+      <button class="btn-export" id="btn-export">⬇ CSV</button>
+    </div>
+    <div id="collection-list" class="collection-list"></div>
+  </div>
+
+  <!-- ── Email modal ── -->
+  <div id="email-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <span>✉️ Draft Collaboration Email</span>
+        <button class="modal-close" id="modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field-label">Your brand / product</label>
+        <input class="field-input" id="email-brand" placeholder="e.g. GlowSkin Serum" />
+        <label class="field-label">Collaboration type</label>
+        <select class="field-input" id="email-type">
+          <option value="product review">Product Review</option>
+          <option value="sponsored post">Sponsored Post</option>
+          <option value="brand ambassador">Brand Ambassador</option>
+          <option value="giveaway">Giveaway</option>
+        </select>
+        <button class="btn-primary full-width" id="btn-generate-email">Generate Email</button>
+        <div id="email-output" class="email-output hidden">
+          <textarea id="email-text" class="email-textarea" rows="10"></textarea>
+          <button class="btn-copy full-width" id="btn-copy-draft">Copy Email</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="sidepanel.js"></script>
+</body>
+</html>
